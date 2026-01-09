@@ -29,25 +29,27 @@
         <div class="shape"></div>
         <div class="shape"></div>
     </div>
-    <nav>
-        <div class="nav-container">
-            <div class="menu-toggle" onclick="toggleMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
+  <nav>
+    <div class="nav-container">
 
-                <a href="#projects">Projects</a>
-                <a href="#education">Education</a>
-                <a href="#certifications">Certifications</a>
-                <a href="#contact">Contact</a>
-
-            </div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
         </div>
-    </nav>
+<div class="nav-links" id="navLinks">
+    <a href="#about" class="nav-link">About</a>
+    <a href="#skills" class="nav-link">Skills</a>
+    <a href="#projects" class="nav-link">Projects</a>
+    <a href="#education" class="nav-link">Education</a>
+    <a href="#certifications" class="nav-link">Certifications</a>
+    <a href="#contact" class="nav-link">Contact</a>
+</div>
+
+
+    </div>
+</nav>
+
     <header class="desktop">
         <img src="assets/profile .jpg" alt="Your Profile Image" class="profile-img">
       <!-- Welcome Loader -->
@@ -484,6 +486,19 @@
                 slides[index].classList.add("active");
             }, 2500);
         });
+const navLinks = document.getElementById("navLinks");
+const links = document.querySelectorAll(".nav-link");
+
+function toggleMenu() {
+    navLinks.classList.toggle("active");
+}
+
+links.forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        // ❌ loader yaha call nahi hoga
+    });
+});
     </script>
 
 </body>

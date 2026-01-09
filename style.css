@@ -511,3 +511,60 @@ article .icon {
     from { transform: translate(-50%, -50%) translateY(0); }
     to { transform: translate(-50%, -50%) translateY(-20px); }
 }
+/* ---------- Hamburger ---------- */
+.menu-toggle {
+    width: 32px;
+    height: 24px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    height: 3px;
+    width: 100%;
+    background: #000;
+    border-radius: 3px;
+}
+
+/* ---------- Desktop ---------- */
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -260px;   /* hidden */
+        width: 260px;
+        height: 100vh;
+
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        padding-top: 80px;
+        background: #ffffff;
+
+        box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+        transition: right 0.3s ease;
+    }
+
+    .nav-links a {
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+
+    .nav-links.active {
+        right: 0;   /* visible */
+    }
+}
