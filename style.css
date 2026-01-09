@@ -369,69 +369,7 @@ article .icon {
 
 }
 
-.welcome-loader {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
 
-    opacity: 0;
-    transform: translateY(-20px);
-}
-
-/* 🔥 Animation tab start hogi jab show class add hogi */
-.welcome-loader.show {
-    animation: fadeIn s ease-in-out forwards;
-}
-
-/* SVG animation */
-.person-svg {
-    width: 80px;
-    height: 120px;
-}
-
-.welcome-loader.show .person-svg {
-    animation: welcomeWave 3s ease-in-out;
-}
-
-.arm {
-    transform-origin: center top;
-}
-
-.welcome-loader.show .arm.left {
-    animation: waveLeft 3s ease-in-out;
-}
-
-.welcome-loader.show .arm.right {
-    animation: waveRight 3s ease-in-out;
-}
-
-/* KEYFRAMES */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes welcomeWave {
-    0%,100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-}
-
-@keyframes waveLeft {
-    0%,100% { transform: rotate(0deg); }
-    50% { transform: rotate(-45deg); }
-}
-
-@keyframes waveRight {
-    0%,100% { transform: rotate(0deg); }
-    50% { transform: rotate(45deg); }
-}
 
       .loader {
     position: fixed;
@@ -538,3 +476,38 @@ article .icon {
 /* 6 ROTATE */
 .anim-rotate .slide { transform: rotate(-6deg) scale(1.1); }
 .anim-rotate .slide.active { opacity: 1; transform: rotate(0) scale(1); }
+/* Container full screen center */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Full viewport height */
+    background: #1a1a1a; /* Optional background */
+}
+
+/* Name + GIF aligned horizontally */
+.name {
+    position: relative;
+    font-size: 3em;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Distance between text and GIF */
+}
+
+/* GIF styling and bounce animation */
+.bounce-pic {
+    width: 60px; /* GIF size */
+    height: 60px; /* optional */
+
+    left: 0; /* Position behind text */
+    top: 50%;
+    z-index: -1; /* GIF behind text */
+
+}
+
+/* Uchalne wala animation */
+@keyframes jump {
+    from { transform: translate(-50%, -50%) translateY(0); }
+    to { transform: translate(-50%, -50%) translateY(-20px); }
+}
